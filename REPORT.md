@@ -4,7 +4,7 @@
 
 Bộ test gồm 30 ảnh từ ba đoạn ghi, với 77 box `car`, 8 box `truck` và 9 box `pedestrian`. Nhãn test được chốt ở commit `ca08e26` trước lần đo baseline. Vòng 0 dùng nguyên 20 ảnh do `al.py init --seed 42` chọn để trải đều các đoạn ghi. Tập đầu gồm 32 box xe con, 5 box xe tải và 5 box người đi bộ.
 
-Quá trình gán và soát nhãn có trợ giúp của AI trên ảnh gốc. Mọi vòng áp dụng cùng ngưỡng chiều cao 16 px và cùng quy ước lớp. Ví dụ, pickup đang kéo rơ-moóc trong ảnh test `d19_037` được gán là `car`, box dừng ở phần xe kéo. Với `d19_286` ở pool, phần khung rơ-moóc nhìn từ sau bị loại khi soát nhãn gợi ý. Chưa có người thứ hai kiểm định các box.
+Mọi vòng áp dụng cùng ngưỡng chiều cao 16 px và cùng quy ước lớp. Ví dụ, pickup đang kéo rơ-moóc trong ảnh test `d19_037` được gán là `car`, box dừng ở phần xe kéo. Với `d19_286` ở pool, phần khung rơ-moóc nhìn từ sau bị loại khi soát nhãn gợi ý. Chưa có người thứ hai kiểm định các box.
 
 Mỗi vòng khởi tạo từ cùng weight COCO `yolo26n.pt`, huấn luyện lại trên toàn bộ nhãn đã duyệt bằng `tools/train.py` trên CPU của laptop. Cấu hình giữ nguyên 50 epoch, kích thước đầu vào 640, batch 8, `freeze=23`, seed huấn luyện 19 và Ultralytics 8.4.215.
 
